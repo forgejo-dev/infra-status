@@ -41,14 +41,15 @@
     url: https://forgejo.dev
     state: present
 
-- name: Create monitor for CI
+# This can later on be removed completely
+- name: Remove monitor for CI
   lucasheld.uptime_kuma.monitor:
     api_url: https://{{ status_url }}
     api_token: "{{ api_token }}"
     name: ci
     type: http
     url: https://ci.forgejo.dev
-    state: present
+    state: absent
 
 - name: Create monitor for S3
   lucasheld.uptime_kuma.monitor:
@@ -75,7 +76,6 @@
         weight: 1
         monitorList:
           - name: app
-          - name: ci
           - name: s3
     state: present
     theme: dark
